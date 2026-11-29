@@ -22,8 +22,9 @@
 #define IDR_TOOLBAR_MENU                223
 #define IDD_BASE_DIRECTORY              224
 #define IDR_EDIT_MENU                   225
-#define IDR_MARKDOWN                    226
-#define IDD_TABLE_DIALOG                227
+#define IDR_EDIT_BAR                    226
+#define IDD_INSERT_TABLE                227
+#define IDD_GOTO                        228
 #define IDC_SYSLINK_FEEDBACK            1000
 #define IDC_VERSION                     1001
 #define IDC_HTML_RENDERER               1002
@@ -35,6 +36,10 @@
 #define IDC_EDIT_LINES                  1008
 #define IDC_SPIN_COLUMNS                1009
 #define IDC_SPIN_LINES                  1010
+#define IDC_RADIO_LINE                  1011
+#define IDC_RADIO_OFFSET                1012
+#define IDC_EDIT_STATUS                 1013
+#define IDC_EDIT_INPUT                  1014
 #define ID_FILE_RECENTFILES_CLEAR       32772
 #define ID_VIEW_EDIT                    32773
 #define ID_VIEW_PREVIEW                 32774
@@ -58,7 +63,7 @@
 #define ID_TOOL_REGISTER                32802
 #define ID_TOOL_SETASSINGLETON          32803
 #define ID_TOOL_PREVIEWMODE             32804
-#define ID_HELP_LICENSE                 32805
+#define ID_HELP_CREDITS                 32805
 #define ID_OPEN_IN_EXPLORER             32811
 #define ID_OPEN_IN_NOTEPAD              32812
 #define ID_COPY_FULL_PATH               32813
@@ -79,14 +84,15 @@
 #define ID_INSERT_IMAGE                 32829
 #define ID_INSERT_LINK                  32830
 #define ID_INSERT_TABLE                 32831
+#define ID_EDIT_GOTO                    32832
 
 // Next default values for new objects
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        228
-#define _APS_NEXT_COMMAND_VALUE         32832
-#define _APS_NEXT_CONTROL_VALUE         1011
+#define _APS_NEXT_RESOURCE_VALUE        230
+#define _APS_NEXT_COMMAND_VALUE         32835
+#define _APS_NEXT_CONTROL_VALUE         1014
 #define _APS_NEXT_SYMED_VALUE           101
 #endif
 #endif

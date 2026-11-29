@@ -21,3 +21,49 @@ eg:
 
 - `MarkdownEditor.exe --mode=preview --singleton`
 - `MarkdownEditor.exe --help`
+
+## 3. Compatibility across Renderers
+
+### 3.1 Ways to Add Line Breaks
+
+| Method | cmark-gfm | hoextdown | lowdown | MD4C |
+|:-|:-:|:-:|:-:|:-:|
+| Backslash `\` | Yes | No | Yes | Yes |
+| Two trailing spaces | Yes | Yes | Yes | Yes |
+| HTML `<br />` tag | Yes | Yes | Yes | Yes |
+| Single Enter with `Soft Break` on | Yes | Yes | Yes | Yes |
+
+**Examples:**
+
+- Backslash `\`
+
+> Line one.\
+Line two.
+
+- Two trailing spaces
+
+> Line one.  
+Line two.
+
+- HTML `<br />` tag
+
+> Line one.<br />
+Line two.
+
+- Single Enter (**Need to turn `Soft Break` on**)
+
+> Line one.
+Line two.
+
+### 3.2 Table Alignment
+
+Note: [HTMLTableCellElement: align property](https://developer.mozilla.org/en-US/docs/Web/API/HTMLTableCellElement/align) is Deprecated!
+
+Modern markdown renderer should use the **CSS text-align** property.
+
+As of 2026-11-28:
+
+| cmark-gfm | hoextdown | lowdown | MD4C |
+|:-:|:-:|:-:|:-:|
+| align | CSS text-align | CSS text-align | align |
+

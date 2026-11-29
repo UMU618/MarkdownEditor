@@ -1,4 +1,4 @@
-# License
+# Credits
 
 ## 1. UMUTech.MarkdownEditor
 
@@ -531,7 +531,7 @@ https://github.com/microsoft/wil/blob/master/LICENSE
     SOFTWARE
 ```
 
-## 12. WTL
+## 12. Windows Template Library (WTL)
 
 https://github.com/Win32-WTL/WTL-Docs/blob/main/LICENSE
 

@@ -31,6 +31,7 @@ BEGIN
     BEGIN
         MENUITEM "&Menu Bar",                   ID_VIEW_MENUBAR
         MENUITEM "&Toolbar",                    ID_VIEW_TOOLBAR
+        MENUITEM "&Edit Bar",                   IDR_EDIT_BAR
         MENUITEM "&Status Bar",                 ID_VIEW_STATUS_BAR
         MENUITEM SEPARATOR
         MENUITEM "&Lock Rebar Bands",           ID_VIEW_LOCK_REBAR_BANDS
@@ -44,7 +45,7 @@ BEGIN
         MENUITEM "&New\tCtrl+N",                ID_FILE_NEW
         MENUITEM "&Open...\tCtrl+O",            ID_FILE_OPEN
         MENUITEM SEPARATOR
-        POPUP "Recent &Files"
+        POPUP "&Recent Files"
         BEGIN
             MENUITEM "(empty)",                     ID_FILE_MRU_FIRST
             MENUITEM SEPARATOR
@@ -52,16 +53,17 @@ BEGIN
         END
         MENUITEM SEPARATOR
         MENUITEM "&Save\tCtrl+S",               ID_FILE_SAVE
-        MENUITEM "Save &As...",                 ID_FILE_SAVE_AS
+        MENUITEM "Save &As...\tCtrl+Shift+S",   ID_FILE_SAVE_AS
         MENUITEM SEPARATOR
         MENUITEM "&Print...\tCtrl+P",           ID_FILE_PRINT
         MENUITEM "Print Pre&view",              ID_FILE_PRINT_PREVIEW
-        MENUITEM "P&rint Setup...",             ID_FILE_PRINT_SETUP
+        MENUITEM "Print Set&up...",             ID_FILE_PRINT_SETUP
         MENUITEM SEPARATOR
         MENUITEM "E&xit",                       ID_APP_EXIT
     END
     POPUP "&Edit"
     BEGIN
+        MENUITEM SEPARATOR
         MENUITEM "&Undo\tCtrl+Z",               ID_EDIT_UNDO
         MENUITEM "&Redo\tCtrl+Y",               ID_EDIT_REDO
         MENUITEM SEPARATOR
@@ -70,16 +72,17 @@ BEGIN
         MENUITEM "&Paste\tCtrl+V",              ID_EDIT_PASTE
         MENUITEM "&Delete\tDel",                ID_EDIT_CLEAR
         MENUITEM SEPARATOR
-        MENUITEM "&Bold",                       ID_EDIT_BOLD
-        MENUITEM "&Italic",                     ID_EDIT_ITALIC
-        MENUITEM "&Underline",                  ID_EDIT_UNDERLINE
-        MENUITEM "&Strikethrough",              ID_EDIT_STRIKETHROUGH
+        MENUITEM "&Bold\tCtrl+B",               ID_EDIT_BOLD
+        MENUITEM "&Italic\tCtrl+I",             ID_EDIT_ITALIC
+        MENUITEM "Under&line\tCtrl+U",          ID_EDIT_UNDERLINE
+        MENUITEM "&Strikethrough\tCtrl+Shift+X", ID_EDIT_STRIKETHROUGH
         POPUP "Insert..."
         BEGIN
             MENUITEM "&Image",                      ID_INSERT_IMAGE
-            MENUITEM "&Link",                       ID_INSERT_LINK
+            MENUITEM "&Link\tCtrl+K",               ID_INSERT_LINK
             MENUITEM "&Table",                      ID_INSERT_TABLE
         END
+        MENUITEM SEPARATOR
         MENUITEM "Select &All\tCtrl+A",         ID_EDIT_SELECT_ALL
         MENUITEM SEPARATOR
         MENUITEM "&Font...",                    ID_FORMAT_FONT
@@ -89,32 +92,26 @@ BEGIN
         MENUITEM "&Find\tCtrl+F",               ID_EDIT_FIND
         MENUITEM "Find &Next\tF3",              ID_EDIT_REPEAT
         MENUITEM "&Replace\tCtrl+H",            ID_EDIT_REPLACE
+        MENUITEM SEPARATOR
+        MENUITEM "&Go to...\tCtrl+G",           ID_EDIT_GOTO
     END
     POPUP "&View"
     BEGIN
-        MENUITEM "&Menu Bar",                   ID_VIEW_MENUBAR
-        MENUITEM "&Toolbar",                    ID_VIEW_TOOLBAR
-        MENUITEM "&Status Bar",                 ID_VIEW_STATUS_BAR
-        MENUITEM SEPARATOR
-        MENUITEM "&Lock Rebar Bands",           ID_VIEW_LOCK_REBAR_BANDS
-        MENUITEM SEPARATOR
         MENUITEM "&Edit\tCtrl+E",               ID_VIEW_EDIT
         MENUITEM "&Preview",                    ID_VIEW_PREVIEW
-        MENUITEM SEPARATOR
-        MENUITEM "Soft&Break",                  ID_VIEW_SOFTBREAK
         MENUITEM SEPARATOR
         MENUITEM "&Horizontal Layout",          ID_VIEW_HORIZONTAL_LAYOUT
         MENUITEM "&Move Splitter",              ID_VIEW_MOVE_SPLITTER
         MENUITEM "&Synchronous Scrolling",      ID_VIEW_SYNCHRONOUSSCROLLING
-    END
-    POPUP "&Document"
-    BEGIN
-        MENUITEM "&Close\tCtrl+F4",             ID_DOCUMENT_CLOSE
-        MENUITEM "Close &All",                  ID_DOCUMENT_CLOSE_ALL
         MENUITEM SEPARATOR
-        MENUITEM "Set &Base Directory",         ID_SET_BASE_DIRECTORY
+        MENUITEM "&Menu Bar",                   ID_VIEW_MENUBAR
+        MENUITEM "&Toolbar",                    ID_VIEW_TOOLBAR
+        MENUITEM "&Edit Bar",                   IDR_EDIT_BAR
+        MENUITEM "&Status Bar",                 ID_VIEW_STATUS_BAR
+        MENUITEM SEPARATOR
+        MENUITEM "&Lock Rebar Bands",           ID_VIEW_LOCK_REBAR_BANDS
     END
-    POPUP "&Tool"
+    POPUP "&Markdown"
     BEGIN
         POPUP "&Renderer"
         BEGIN
@@ -124,7 +121,10 @@ BEGIN
             MENUITEM "&MD4C",                       ID_RENDERER_MD4C
         END
         MENUITEM "&Auto Links",                 ID_TOOL_AUTOLINKS
-        MENUITEM SEPARATOR
+        MENUITEM "Soft &Break",                 ID_VIEW_SOFTBREAK
+    END
+    POPUP "&Tools"
+    BEGIN
         MENUITEM "&Preview Mode",               ID_TOOL_PREVIEWMODE
         MENUITEM "Set as &Singleton",           ID_TOOL_SETASSINGLETON
         POPUP "&Theme"
@@ -140,10 +140,17 @@ BEGIN
         MENUITEM SEPARATOR
         MENUITEM "Register File &Associations", ID_TOOL_REGISTER
     END
+    POPUP "&Document"
+    BEGIN
+        MENUITEM "&Close\tCtrl+F4",             ID_DOCUMENT_CLOSE
+        MENUITEM "Close &All",                  ID_DOCUMENT_CLOSE_ALL
+        MENUITEM SEPARATOR
+        MENUITEM "Set &Base Directory",         ID_SET_BASE_DIRECTORY
+    END
     POPUP "&Help"
     BEGIN
-        MENUITEM "&Help",                       ID_HELP
-        MENUITEM "&License",                    ID_HELP_LICENSE
+        MENUITEM "&Help\tF1",                   ID_HELP
+        MENUITEM "&Credits",                    ID_HELP_CREDITS
         MENUITEM SEPARATOR
         MENUITEM "&About MarkdownEditor",       ID_APP_ABOUT
     END
@@ -193,14 +200,14 @@ BEGIN
         MENUITEM "&Paste\tCtrl+V",              ID_EDIT_PASTE
         MENUITEM "&Delete\tDel",                ID_EDIT_CLEAR
         MENUITEM SEPARATOR
-        MENUITEM "&Bold",                       ID_EDIT_BOLD
-        MENUITEM "&Italic",                     ID_EDIT_ITALIC
-        MENUITEM "&Underline",                  ID_EDIT_UNDERLINE
-        MENUITEM "&Strikethrough",              ID_EDIT_STRIKETHROUGH
+        MENUITEM "&Bold\tCtrl+B",               ID_EDIT_BOLD
+        MENUITEM "&Italic\tCtrl+I",             ID_EDIT_ITALIC
+        MENUITEM "Under&line\tCtrl+U",          ID_EDIT_UNDERLINE
+        MENUITEM "&Strikethrough\tCtrl+Shift+X", ID_EDIT_STRIKETHROUGH
         POPUP "Insert..."
         BEGIN
             MENUITEM "&Image",                      ID_INSERT_IMAGE
-            MENUITEM "&Link",                       ID_INSERT_LINK
+            MENUITEM "&Link\tCtrl+K",               ID_INSERT_LINK
             MENUITEM "&Table",                      ID_INSERT_TABLE
         END
         MENUITEM SEPARATOR
@@ -218,7 +225,7 @@ IDR_TABTOOLBAR          BITMAP                  "tab_toolbar.bmp"
 
 IDR_MAINFRAME           BITMAP                  "toolbar.bmp"
 
-IDR_MARKDOWN            BITMAP                  "markdown.bmp"
+IDR_EDIT_BAR            BITMAP                  "markdown.bmp"
 
 
 /////////////////////////////////////////////////////////////////////////////
@@ -286,7 +293,7 @@ BEGIN
     BUTTON      ID_DOCUMENT_CLOSE
 END
 
-IDR_MARKDOWN TOOLBAR 16, 15
+IDR_EDIT_BAR TOOLBAR 16, 15
 BEGIN
     BUTTON      ID_EDIT_BOLD
     BUTTON      ID_EDIT_ITALIC
@@ -348,7 +355,7 @@ BEGIN
     PUSHBUTTON      "&Browse",IDC_BROWSE,163,31,50,14
 END
 
-IDD_TABLE_DIALOG DIALOGEX 0, 0, 214, 72
+IDD_INSERT_TABLE DIALOGEX 0, 0, 214, 72
 STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Insert table"
 FONT 9, "Segoe UI", 400, 0, 0x0
@@ -361,6 +368,20 @@ BEGIN
     GROUPBOX        "Number of Columns",IDC_STATIC,7,7,81,40
     CTEXT           "X",IDC_STATIC,103,24,8,8,SS_CENTERIMAGE
     GROUPBOX        "Number of Lines",IDC_STATIC,126,7,81,40
+END
+
+IDD_GOTO DIALOGEX 0, 0, 178, 61
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Go to..."
+FONT 9, "Segoe UI", 400, 0, 0x0
+BEGIN
+    EDITTEXT        IDC_EDIT_INPUT,60,40,51,14,ES_AUTOHSCROLL | ES_NUMBER
+    DEFPUSHBUTTON   "&Go",IDOK,121,40,50,14
+    CONTROL         "&Line",IDC_RADIO_LINE,"Button",BS_AUTORADIOBUTTON | WS_GROUP | WS_TABSTOP,7,7,49,10
+    CONTROL         "&Character Offset",IDC_RADIO_OFFSET,"Button",BS_AUTORADIOBUTTON | WS_TABSTOP,60,7,70,10
+    EDITTEXT        IDC_EDIT_STATUS,60,24,51,14,ES_AUTOHSCROLL | ES_READONLY | WS_GROUP
+    LTEXT           "Position/Total:",IDC_STATIC,7,24,49,14,SS_CENTERIMAGE
+    LTEXT           "Go to:",IDC_STATIC,7,40,49,14,SS_CENTERIMAGE
 END
 
 
@@ -396,12 +417,20 @@ BEGIN
         BOTTOMMARGIN, 45
     END
 
-    IDD_TABLE_DIALOG, DIALOG
+    IDD_INSERT_TABLE, DIALOG
     BEGIN
         LEFTMARGIN, 7
         RIGHTMARGIN, 207
         TOPMARGIN, 7
         BOTTOMMARGIN, 65
+    END
+
+    IDD_GOTO, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 171
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 54
     END
 END
 #endif    // APSTUDIO_INVOKED
@@ -416,26 +445,34 @@ IDR_MAINFRAME ACCELERATORS
 BEGIN
     VK_F4,          ID_DOCUMENT_CLOSE,      VIRTKEY, CONTROL, NOINVERT
     "W",            ID_DOCUMENT_CLOSE,      VIRTKEY, CONTROL, NOINVERT
+    "B",            ID_EDIT_BOLD,           VIRTKEY, CONTROL, NOINVERT
     "C",            ID_EDIT_COPY,           VIRTKEY, CONTROL, NOINVERT
     VK_INSERT,      ID_EDIT_COPY,           VIRTKEY, CONTROL, NOINVERT
     VK_DELETE,      ID_EDIT_CUT,            VIRTKEY, SHIFT, NOINVERT
     "X",            ID_EDIT_CUT,            VIRTKEY, CONTROL, NOINVERT
     "F",            ID_EDIT_FIND,           VIRTKEY, CONTROL, NOINVERT
+    "I",            ID_EDIT_ITALIC,         VIRTKEY, CONTROL, NOINVERT
     "V",            ID_EDIT_PASTE,          VIRTKEY, CONTROL, NOINVERT
     VK_INSERT,      ID_EDIT_PASTE,          VIRTKEY, SHIFT, NOINVERT
     "Y",            ID_EDIT_REDO,           VIRTKEY, CONTROL, NOINVERT
     "Z",            ID_EDIT_REDO,           VIRTKEY, SHIFT, CONTROL, NOINVERT
     VK_F3,          ID_EDIT_REPEAT,         VIRTKEY, NOINVERT
     "H",            ID_EDIT_REPLACE,        VIRTKEY, CONTROL, NOINVERT
+    "X",            ID_EDIT_STRIKETHROUGH,  VIRTKEY, SHIFT, CONTROL, NOINVERT
+    "U",            ID_EDIT_UNDERLINE,      VIRTKEY, CONTROL, NOINVERT
     VK_BACK,        ID_EDIT_UNDO,           VIRTKEY, ALT, NOINVERT
     "Z",            ID_EDIT_UNDO,           VIRTKEY, CONTROL, NOINVERT
     "N",            ID_FILE_NEW,            VIRTKEY, CONTROL, NOINVERT
     "O",            ID_FILE_OPEN,           VIRTKEY, CONTROL, NOINVERT
     "P",            ID_FILE_PRINT,          VIRTKEY, CONTROL, NOINVERT
     "S",            ID_FILE_SAVE,           VIRTKEY, CONTROL, NOINVERT
+    "S",            ID_FILE_SAVE_AS,        VIRTKEY, SHIFT, CONTROL, NOINVERT
+    VK_F1,          ID_HELP,                VIRTKEY, NOINVERT
+    "K",            ID_INSERT_LINK,         VIRTKEY, CONTROL, NOINVERT
     VK_F6,          ID_NEXT_PANE,           VIRTKEY, NOINVERT
     VK_F6,          ID_PREV_PANE,           VIRTKEY, SHIFT, NOINVERT
     "E",            ID_VIEW_EDIT,           VIRTKEY, CONTROL, NOINVERT
+    "G",            ID_EDIT_GOTO,           VIRTKEY, CONTROL, NOINVERT
 END
 
 
@@ -446,7 +483,7 @@ END
 
 IDR_HTML                HTML                    "preview.htm"
 
-ID_HELP_LICENSE         HTML                    "license.md"
+ID_HELP_CREDITS         HTML                    "credits.md"
 
 ID_HELP                 HTML                    "help.md"
 
@@ -487,7 +524,12 @@ BEGIN
     0
 END
 
-IDD_TABLE_DIALOG AFX_DIALOG_LAYOUT
+IDD_INSERT_TABLE AFX_DIALOG_LAYOUT
+BEGIN
+    0
+END
+
+IDD_GOTO AFX_DIALOG_LAYOUT
 BEGIN
     0
 END
@@ -527,7 +569,7 @@ STRINGTABLE
 BEGIN
     ID_APP_ABOUT            "Display program information, version number and copyright\nAbout"
     ID_APP_EXIT             "Quit the application; prompts to save documents\nExit"
-    ID_HELP                 "Help"
+    ID_HELP                 "Display the help page\nHelp"
 END
 
 STRINGTABLE
@@ -544,7 +586,7 @@ BEGIN
     ID_EDIT_CUT             "Cut the selection and put it on the Clipboard\nCut"
     ID_EDIT_FIND            "Find the specified text\nFind"
     ID_EDIT_PASTE           "Insert Clipboard contents\nPaste"
-    ID_EDIT_REPEAT          "Repeat the last action\nRepeat"
+    ID_EDIT_REPEAT          "Repeat the last find action\nFind Next"
     ID_EDIT_REPLACE         "Replace specific text with different text\nReplace"
     ID_EDIT_SELECT_ALL      "Select the entire document\nSelect All"
     ID_EDIT_UNDO            "Undo the last action\nUndo"
@@ -590,7 +632,7 @@ BEGIN
     ID_FILE_RECENTFILES_CLEAR "Clear all recent files"
     ID_VIEW_EDIT            "Show edit panel"
     ID_VIEW_PREVIEW         "Show preview panel"
-    ID_VIEW_SOFTBREAK       "Whether to render softbreak elements as hard line breaks"
+    ID_VIEW_SOFTBREAK       "Whether to render soft break elements as hard line breaks (per document)"
     ID_VIEW_HORIZONTAL_LAYOUT "Switch the layout to horizontal or vertical"
     ID_VIEW_MOVE_SPLITTER   "Move splitter using keyboard"
     ID_DOCUMENT_CLOSE       "Close active document"
@@ -612,30 +654,43 @@ END
 
 STRINGTABLE
 BEGIN
-    ID_FORMAT_FONT          "Choose font for editor"
+    ID_FORMAT_FONT          "Choose font for editor\nFont"
 END
 
 STRINGTABLE
 BEGIN
-    ID_TOOL_AUTOLINKS       "Enable auto link when rendering markdown"
+    ID_TOOL_AUTOLINKS       "Whether to enable Automatic Links when rendering markdown"
     ID_TOOL_REGISTER        "Register File Associations (*.md; *.markdown)"
     ID_TOOL_SETASSINGLETON  "Set this instance as singleton"
     ID_TOOL_PREVIEWMODE     "Set mode to preview or edit for this instance"
-    ID_HELP_LICENSE         "License"
+    ID_HELP_CREDITS         "Show software licenses\nCredits"
     ID_OPEN_IN_EXPLORER     "Show in Enclosing Folder"
+    ID_OPEN_IN_NOTEPAD      "Open the document in Notepad\nOpen in Notepad"
 END
 
 STRINGTABLE
 BEGIN
     ID_VIEW_LOCK_REBAR_BANDS "Lock or unlock rebar bands"
+    ID_OPEN_IN_CMD          "Open the containing folder in cmd\nOpen in cmd"
+    ID_OPEN_IN_PWSH         "Open the containing folder in PowerShell\nOpen in pwsh"
     ID_VIEW_SYNCHRONOUSSCROLLING 
                             "When the scroll edit panel, the preview panel is scrolled synchronously."
     ID_VIEW_MENUBAR         "Show or hide the menu bar\nToggle MenuBar"
     ID_SET_BASE_DIRECTORY   "Set base directory for this document"
-    ID_EDIT_BOLD            "Bold"
-    ID_EDIT_ITALIC          "Italic"
-    ID_EDIT_UNDERLINE       "Underline"
-    ID_EDIT_STRIKETHROUGH   "Strikethrough"
+    ID_EDIT_BOLD            "Bold\nBold"
+    ID_EDIT_ITALIC          "Italic\nItalic"
+    ID_EDIT_UNDERLINE       "Underline\nUnderline"
+    ID_EDIT_STRIKETHROUGH   "Strikethrough\nStrikethrough"
+END
+
+STRINGTABLE
+BEGIN
+    IDR_EDIT_BAR            "Show or hide the edit bar\nToggle EditBar"
+END
+
+STRINGTABLE
+BEGIN
+    ID_EDIT_GOTO            "Go to somewhere in editor"
 END
 
 #endif    // English (United States) resources
